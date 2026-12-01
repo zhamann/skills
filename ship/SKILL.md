@@ -1,6 +1,6 @@
 ---
 name: ship
-description: Commit, open, watch and merge GitHub pull requests: group mixed changes into coherent commits and independent or stacked PRs, fix failing checks and review feedback, and merge when asked. Use before any commit, push or PR, even when only implied by other instructions, and for any part of the PR lifecycle.
+description: Commit, open, watch and merge GitHub pull requests. Group mixed changes into coherent commits and independent or stacked PRs, fix failing checks and review feedback, and merge when asked. Use before any commit, push or PR, even when only implied by other instructions, and for any part of the PR lifecycle.
 ---
 
 # Ship
