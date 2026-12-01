@@ -1,6 +1,6 @@
 ---
 name: ship
-description: Turn completed work, including mixed uncommitted changes, into coherent commits and one or more GitHub pull requests, independent or stacked according to their dependencies. Monitor checks and reviews, fix issues, and merge when requested. Use before creating any commit, push, or pull request, including when the user didn't mention them and they follow from other instructions, and when asked to watch for feedback, ship, land, or handle any part of the PR lifecycle.
+description: Commit, open, watch and merge GitHub pull requests: group mixed changes into coherent commits and independent or stacked PRs, fix failing checks and review feedback, and merge when asked. Use before any commit, push or PR, even when only implied by other instructions, and for any part of the PR lifecycle.
 ---
 
 # Ship
@@ -48,7 +48,7 @@ Push only branches this task owns. No destructive resets, ordinary force pushes,
 
 Open independent PRs against the intended base. Open a stack bottom-up, each child targeting the branch directly below it; use GitHub's stack features when available, or ordinary PRs with explicit parent bases. Confirm each diff contains only its intended unit before publishing. Use a concise Conventional Commits title that describes the outcome, for example `fix: use the user's timezone for reminders`.
 
-Write the shortest PR description that explains what changed and why. Include additional context only when it materially helps someone review or merge the change, such as a relevant check that could not run, a risk, or rollout steps; for a stack, link the parent PR and state the merge order. Never claim results you did not observe.
+Write the shortest PR description that explains what changed and why. Include additional context only when it materially helps someone review or merge the change, such as a relevant check that could not run, a risk, or rollout steps; for a stack, link the parent PR and state the merge order.
 
 ```markdown
 Fix reminders using the previous day's date after midnight by taking the date from the user's timezone.
@@ -56,13 +56,13 @@ Fix reminders using the previous day's date after midnight by taking the date fr
 
 ## 4. Watch and repair
 
-Monitor PRs in scope during the session, normally polling every 30–60 seconds. Read live PR state, checks and failed-job logs, published reviews and comments, and all unresolved review threads, paginating as needed. Handle feedback already present on the first pass; ignore unpublished reviews. A pass on an old SHA does not validate a new push or a changed base.
+Monitor PRs in scope during the session. Wait for each state change with one blocking or background command, such as `gh pr checks <n> --watch --fail-fast`, rather than polling in repeated turns. Then read live PR state, failed-job logs, published reviews and comments, and all unresolved review threads, paginating as needed. Handle feedback already present on the first pass; ignore unpublished reviews. A pass on an old SHA does not validate a new push or a changed base.
 
 - **Feedback:** Verify it against the current code. Fix valid issues in the unit that owns them, run focused checks, commit, push, and recheck that PR and any descendants. Resolve your own or automated threads only after verifying the fix; leave other people's threads to them unless the user authorized resolving them. Surface requests that need a human answer or renewed approval.
 - **Failed checks:** Diagnose before changing code. Fix branch-caused failures at their source. Retry likely transient failures up to three times; stop with a precise blocker when a failure recurs with no new diagnosis or an external service is down.
 - **Moving bases and stacks:** When the base moves or a lower layer changes, is rebased, or is retargeted, recheck every affected diff, check, and review state. Each remaining child must still contain only its own change. Use the repository's stack workflow if it has one; otherwise update dependents carefully and verify their PR bases.
 
-Keep watching pending checks and required or explicitly requested reviews until the requested endpoint is reached or a blocker remains. If no checks appear, give expected workflows time to register and inspect repository settings before concluding none apply. Don't invent an optional reviewer as a merge gate.
+Keep watching pending checks and required or explicitly requested reviews until the requested endpoint is reached or a blocker remains; while only a review is pending, wait in long background intervals, not per-minute turns. If no checks appear, give expected workflows time to register and inspect repository settings before concluding none apply. Don't invent an optional reviewer as a merge gate.
 
 ## 5. Merge and sync
 
@@ -80,8 +80,4 @@ Lead with the verified outcome and link any PRs. Match length to what the user n
 
 For example: `Merged [#42: fix: use the user's timezone for reminders](PR URL). Tests and CI passed.`
 
-If the endpoint leaves PRs open, report observed checks and feedback, any pending next action, and that monitoring ends with this session. If blocked, link the open PRs, name the exact gate and next action, and identify intentional local changes left untouched. Never report a PR as merged until its merged state is verified.
-
-## Principle
-
-Treat a failed check or review comment as evidence about intended behavior, not a reason to accumulate exceptions. Make the smallest coherent correction, keep commit and PR boundaries intact, and recheck every affected layer.
+If the endpoint leaves PRs open, report observed checks and feedback, any pending next action, and that monitoring ends with this session. If blocked, link the open PRs, name the exact gate and next action, and identify intentional local changes left untouched.
