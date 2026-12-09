@@ -9,7 +9,7 @@ description: Write, fix, review, and refactor code as a clear, minimal expressio
 
 Treat code as an executable specification of current behavior, not a record of the bugs, workarounds, and shifting assumptions that produced it.
 
-Implement what is required with the fewest necessary concepts. Complexity should grow only when required behavior or constraints grow. Fewer lines are not the goal; clear invariants, ownership, control flow, and verifiability are.
+Implement what is required with the fewest necessary concepts. Complexity should grow only when required behavior or constraints grow. The goal is clear invariants, ownership, control flow, and verifiability, not fewer lines.
 
 ## Core principle
 
@@ -46,25 +46,25 @@ if (account.id === "reported-account") {
 }
 ```
 
-Enforcing account eligibility at the shared job-start boundary, used by both initial and retried requests, states the rule once and covers every route that starts a job.
+An eligibility check at the shared job-start boundary, which both initial and retried requests pass through, states the rule once and covers every route that starts a job.
 
 ## Workflow
 
 1. **Establish the contract.** Identify inputs, outputs, side effects, failure behavior, compatibility, performance, and security constraints. For a refactor, separate observable behavior that must stay stable from details that may change.
 2. **Understand the current design.** Trace the relevant code paths, data flow, tests, and conventions. Find where the responsibility and its invariant already live before creating a new home for them.
 3. **Find accidental complexity.** Look for duplicated decisions, scattered invariants, historical branches, needless indirection, premature generalization, conflicting sources of truth, and stored state that could be derived.
-4. **Implement the governing rule.** Put behavior at the boundary that owns it. Prefer a direct change when the problem is local. Keep scope to the requested behavior; a nearby fix is not permission for unrelated cleanup or architectural expansion.
+4. **Implement the governing rule.** Put behavior at the boundary that owns it. Prefer a direct change when the problem is local. Keep scope to the requested behavior. A fix is not permission for unrelated cleanup or architectural expansion in the code around it.
 5. **Simplify the result.** Remove code the change made redundant, so the implementation can be understood without reconstructing its edit history.
-6. **Verify.** Use the strongest practical evidence: focused tests, type checks, linting, builds, or direct execution. Test the invariant and its meaningful boundaries, not only the reported example, and confirm unrelated behavior and public contracts still hold.
+6. **Verify.** Use the strongest practical evidence, such as focused tests, type checks, linting, builds, or direct execution. Test the invariant and its meaningful boundaries, not only the reported example, and confirm unrelated behavior and public contracts still hold.
 
 ## Design rules
 
 - **Domain over incidents:** Model the category that determines behavior instead of listing known cases. Keep explicit cases when the domain genuinely defines separate behaviors.
-- **One source of truth:** Own each invariant and piece of state in one place. Derive secondary values rather than synchronizing copies.
+- **One source of truth:** Give each invariant and piece of state one owner. Derive secondary values rather than synchronizing copies.
 - **Local clarity over speculative reuse:** Small duplication can be cheaper than the wrong abstraction. Generalize once the shared concept is stable enough to name.
-- **Rewriting over layering:** When a responsibility changes, update its existing expression. Avoid wrappers, compatibility branches, and parallel paths unless a real compatibility requirement exists.
+- **Rewriting over layering:** When a responsibility changes, update the code that already expresses it. Avoid wrappers, compatibility branches, and parallel paths unless a real compatibility requirement exists.
 - **Semantic over syntactic compression:** Remove concepts that add neither behavior nor clarity. Keep structure that makes constraints, ownership, and failure modes explicit.
-- **Convergence over accumulation:** Repeated work in one area should reinforce a coherent model. If each defect adds another exception, flag, wrapper, or source of truth, revisit the governing abstraction instead of extending the patchwork.
+- **Convergence over accumulation:** Repeated work in one area should reinforce a coherent model. If each fix adds another exception, flag, wrapper, or source of truth, revisit the governing abstraction instead of extending the patchwork.
 
 ## Complexity gate
 

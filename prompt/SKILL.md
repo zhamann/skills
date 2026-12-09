@@ -9,7 +9,7 @@ description: Create, review, debug, and refactor prompts, system instructions, a
 
 Treat a prompt as a specification of intended behavior, not a record of past corrections.
 
-Maximize behavioral accuracy with the fewest necessary independent concepts. Semantic complexity should grow only when the intended behavior grows. The goal is not minimum word count; it is minimum unnecessary complexity.
+Maximize behavioral accuracy with the fewest necessary independent concepts. Semantic complexity should grow only when the intended behavior grows. The goal is the least unnecessary complexity, not the lowest word count.
 
 ## Core principle
 
