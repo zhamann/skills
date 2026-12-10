@@ -54,8 +54,8 @@ An eligibility check at the shared job-start boundary, which both initial and re
 2. **Understand the current design.** Trace the relevant code paths, data flow, tests, and conventions. Find where the responsibility and its invariant already live before creating a new home for them.
 3. **Find accidental complexity.** Look for duplicated decisions, scattered invariants, historical branches, needless indirection, premature generalization, conflicting sources of truth, and stored state that could be derived.
 4. **Implement the governing rule.** Put behavior at the boundary that owns it. Prefer a direct change when the problem is local. Keep scope to the requested behavior. A fix is not permission for unrelated cleanup or architectural expansion in the code around it.
-5. **Simplify the result.** Remove code the change made redundant, so the implementation can be understood without reconstructing its edit history.
-6. **Verify.** Use the strongest practical evidence, such as focused tests, type checks, linting, builds, or direct execution. Test the invariant and its meaningful boundaries, not only the reported example, and confirm unrelated behavior and public contracts still hold.
+5. **Simplify the result.** Remove code and tests the change made redundant, so the implementation can be understood without reconstructing its edit history.
+6. **Verify.** Use the strongest practical evidence, such as focused tests, type checks, linting, builds, or direct execution. Test the invariant and its meaningful boundaries, not only the reported example, and confirm unrelated behavior and public contracts still hold. Add a test where a realistic mistake would break the behavior and no existing test or check would catch it. Take its expected values from the requirement rather than from the code, and see it fail in the project's test suite with the behavior broken.
 
 ## Design rules
 
@@ -68,7 +68,7 @@ An eligibility check at the shared job-start boundary, which both initial and re
 
 ## Complexity gate
 
-Before adding a branch, abstraction, dependency, configuration option, or state field, ask:
+Before adding a branch, abstraction, dependency, configuration option, state field, or test, ask:
 
 1. What distinct behavior or constraint requires it?
 2. Is the same rule already represented elsewhere?
