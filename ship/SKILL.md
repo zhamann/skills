@@ -11,7 +11,7 @@ Carry intentional code changes to the endpoint the user asks for, and no further
 
 - **Commit:** create the commits on task branches, and push them if asked.
 - **Open:** create the PRs and leave them open.
-- **Watch:** open or continue PRs, then address checks and reviews during the session, and leave the PRs open.
+- **Watch:** follow the named PRs, or the ones this task opened, through checks and reviews during the session. Push fixes for what they turn up, and leave the PRs open. On a PR the user doesn't own, report what you find and push nothing unless asked.
 - **Ship / land:** merge and verify the result.
 
 Do the prerequisite branching, committing, and corrective pushes within that scope. Never report an outcome you have not verified.
@@ -20,7 +20,7 @@ Do the prerequisite branching, committing, and corrective pushes within that sco
 
 Read the repository's instructions. Inspect the current and base branches, the remote, existing PRs, the full `base...HEAD` diff, staged and unstaged changes, and untracked files. Before staging, check for credentials, generated files, and other unintended content.
 
-Include all intentional work unless the user named a subset. Preserve unrelated or uncertain changes, and ask about ownership only when the answer changes what can safely ship.
+The request decides which changes are in scope. A request to ship the working tree or branch covers all the finished work in it, a request that follows a task in this session covers that task's changes, and a request about an existing PR covers that PR. Leave every other change as you found it, however deliberate it looks, and ask about ownership only when the answer changes what can safely ship.
 
 Group changes into units of behavior, not files. Keep a unit's code, tests, and docs together even across files, and separate unrelated behavior even within one file by staging selected hunks. Each commit should be reviewable and valid in the order it will land.
 
@@ -36,7 +36,7 @@ Don't split a change whose parts depend on each other just to make more PRs. If 
 
 Run relevant local checks for each unit, and for the integrated result where units depend on each other.
 
-Use Conventional Commits for commit messages, with `feat:`, `fix:`, `chore:`, or `build:` as appropriate. Name branches `<type>/<short-kebab-case-description>`, for example `feat/cook-mode`.
+Follow the repository's conventions for commit messages, branch names, PR titles, and merge method, as shown by its instructions, settings, and recent history. Where it has none, use Conventional Commits (`feat:`, `fix:`, `chore:`, or `build:` as appropriate) for commit messages and PR titles, name branches `<type>/<short-kebab-case-description>`, for example `feat/cook-mode`, and squash-merge.
 
 Create branches from the intended base, and child branches from their parent in a stack. When the working tree holds several groups, isolate them with a temporary index, staging branch, or worktrees. Record any pre-existing staged changes and keep their grouping, and stage chosen paths and hunks instead of everything with `git add -A`. A new branch still carries any unrelated commits from the branch it was created on, so check ancestry.
 
@@ -46,7 +46,7 @@ Push only branches this task owns. No destructive resets, ordinary force pushes,
 
 ## 3. Open the PRs
 
-Open independent PRs against the intended base. Open a stack bottom-up, with each child targeting the branch directly below it. Use GitHub's stack features when available, or ordinary PRs with explicit parent bases when not. Confirm each diff contains only its intended unit before publishing. Use a concise Conventional Commits title that describes the outcome, for example `fix: use the user's timezone for reminders`.
+Open independent PRs against the intended base. Open a stack bottom-up, with each child targeting the branch directly below it. Use GitHub's stack features when available, or ordinary PRs with explicit parent bases when not. Confirm each diff contains only its intended unit before publishing. Use a concise title that describes the outcome, for example `fix: use the user's timezone for reminders`.
 
 Write the shortest PR description that explains what changed and why. Include additional context only when it materially helps someone review or merge the change, such as a relevant check that could not run, a risk, or rollout steps. For a stack, link the parent PR and state the merge order.
 
@@ -66,9 +66,9 @@ Keep watching pending checks and required or explicitly requested reviews until 
 
 ## 5. Merge and sync
 
-Merge only when merging is in scope. Squash-merge each PR so `main` gets one commit per PR. Use the Conventional Commits PR title as the squash commit subject. Merge independent PRs once their gates pass, and stacks from the bottom up. A stack tool may land several layers together only if every included PR is ready and each gets its own squash commit.
+Merge only when merging is in scope. When squash-merging, use the PR title as the commit subject so the base branch gets one clearly named commit per PR. Merge independent PRs once their gates pass, and stacks from the bottom up. A stack tool may land several layers together only if every included PR is ready and each keeps its own commits on the base branch.
 
-Immediately before each merge, freshly confirm the latest head, passing checks for that revision, valid required approvals, no actionable feedback or unresolved blocking threads, and mergeability. Honor branch protections. If squash merging is unavailable, report the blocker. Never self-approve or use an admin bypass. If a person must approve or a permission blocks progress, keep watching while the session can run, or report the blocker.
+Immediately before each merge, freshly confirm the latest head, passing checks for that revision, valid required approvals, no actionable feedback or unresolved blocking threads, and mergeability. Then pass the SHA you checked to `gh pr merge --match-head-commit <SHA>`, so a push that lands in between stops the merge. Honor branch protections. Never self-approve or use an admin bypass. If a person must approve or a permission blocks progress, keep watching while the session can run, or report the blocker.
 
 After each merge, verify the PR's merged state and the resulting commit on the intended base. In a stack, recheck the next child's base, diff, checks, and approvals before continuing.
 
