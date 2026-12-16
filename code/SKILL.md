@@ -38,24 +38,31 @@ When several implementations satisfy the requirements, prefer, in order:
 
 Intended behavior: archived accounts cannot start new jobs. Observed failure: one archived account started a job through the retry endpoint.
 
-A patch keyed to the incident encodes the instance, not the rule:
+The tempting fix puts the check where the failure was reported:
 
 ```ts
-if (account.id === "reported-account") {
-  throw new Error("Account cannot start jobs");
+// retry endpoint
+if (account.archived) {
+  throw new Error("Archived accounts cannot start jobs");
 }
 ```
 
-An eligibility check at the shared job-start boundary, which both initial and retried requests pass through, states the rule once and covers every route that starts a job.
+It closes the report and looks correct in review, but the rule now lives in one endpoint, and every other route that starts a job has to remember its own copy. The same check in the shared function that all of those routes call to start a job states the rule once and covers the routes nobody has reported yet.
 
 ## Workflow
 
 1. **Establish the contract.** Identify inputs, outputs, side effects, failure behavior, compatibility, performance, and security constraints. For a refactor, separate observable behavior that must stay stable from details that may change.
-2. **Understand the current design.** Trace the relevant code paths, data flow, tests, and conventions. Find where the responsibility and its invariant already live before creating a new home for them.
+2. **Understand the current design.** Trace the relevant code paths, data flow, tests, and conventions. Find where the responsibility and its invariant already live before creating a new home for them. For a bug, establish the cause before changing behavior. Reproduce it when practical and test competing explanations, because a change that only makes the symptom disappear leaves the cause in place.
 3. **Find accidental complexity.** Look for duplicated decisions, scattered invariants, historical branches, needless indirection, premature generalization, conflicting sources of truth, and stored state that could be derived.
 4. **Implement the governing rule.** Put behavior at the boundary that owns it. Prefer a direct change when the problem is local. Keep scope to the requested behavior. A fix is not permission for unrelated cleanup or architectural expansion in the code around it.
 5. **Simplify the result.** Remove code and tests the change made redundant, so the implementation can be understood without reconstructing its edit history.
-6. **Verify.** Use the strongest practical evidence, such as focused tests, type checks, linting, builds, or direct execution. Test the invariant and its meaningful boundaries, not only the reported example, and confirm unrelated behavior and public contracts still hold. Add a test where a realistic mistake would break the behavior and no existing test or check would catch it. Take its expected values from the requirement rather than from the code, and see it fail in the project's test suite with the behavior broken.
+6. **Verify.** In proportion to the risk, use the strongest practical evidence, such as focused tests, type checks, linting, builds, or direct execution. Test the invariant and its meaningful boundaries, not only the reported example, and confirm unrelated behavior and public contracts still hold. Add a test where a realistic mistake would break the behavior and no existing test or check would catch it. Take its expected values from the requirement rather than from the code, and see it fail in the project's test suite with the behavior broken.
+
+## Reviewing
+
+A review applies the same principles, but it produces findings instead of edits. Leave the code unchanged unless asked to fix it.
+
+Look for concrete defects, regressions, and meaningful risks, and check each one against the surrounding code before reporting it. Cite the code, say what input or state triggers the problem, and say what goes wrong as a result. Order findings by impact and keep design preferences separate from correctness issues. If nothing is wrong, say so.
 
 ## Design rules
 
@@ -77,9 +84,5 @@ Before adding a branch, abstraction, dependency, configuration option, state fie
 5. Would removing it change required behavior or hide an important invariant?
 
 Reject complexity that does not add required behavior, preserve a real contract, or make an important invariant clearer.
-
-## Success criteria
-
-The change implements the intended behavior, preserves required contracts, handles the broader class the example represents, keeps ownership and invariants clear, fits the surrounding system, and is verified in proportion to its risk. The design is at least as coherent as before.
 
 **Guiding maxim:** Code should express what the system does, not how it got there.
