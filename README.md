@@ -1,6 +1,6 @@
 # Skills
 
-Agent skills maintained by Zac Hamann. Install one with:
+Agent skills maintained by [Zac Hamann](https://zhamann.com), who uses them to build [beka](https://github.com/zhamann/beka), [jethro](https://github.com/zhamann/jethro), [yehi](https://github.com/zhamann/yehi), and [manna](https://github.com/zhamann/manna). Install one with:
 
 ```bash
 npx skills add zhamann/skills --skill <name>
