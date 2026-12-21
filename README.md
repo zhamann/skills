@@ -1,6 +1,6 @@
 # Skills
 
-Four agent skills for the code, prose, prompts and pull requests a coding agent works on every day. Each is one Markdown file with no scripts, about 4,500 words in all, so you can read what you're installing. Install one with:
+Four agent skills for the code, prose, prompts and pull requests a coding agent works on every day. Each is one Markdown file with no scripts, so you can read what you're installing. Install one with:
 
 ```bash
 npx skills add zhamann/skills --skill <name>
