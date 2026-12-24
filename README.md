@@ -21,7 +21,7 @@ Each skill is revised when an agent using it gets something wrong, and the [merg
 
 ## Author
 
-Maintained by [Zac Hamann](https://zhamann.com), who uses them to build [beka](https://github.com/zhamann/beka), [jethro](https://github.com/zhamann/jethro), [yehi](https://github.com/zhamann/yehi), and [manna](https://github.com/zhamann/manna). [Tell your agent what you want, not what to avoid](https://zhamann.com/blog/tell-your-agent-what-you-want/) explains the idea behind them.
+Maintained by [Zac Hamann](https://zhamann.com), who uses them to build [beka](https://github.com/zhamann/beka), [jethro](https://github.com/zhamann/jethro), [goshen](https://github.com/zhamann/goshen), [yehi](https://github.com/zhamann/yehi), and [manna](https://github.com/zhamann/manna). [Tell your agent what you want, not what to avoid](https://zhamann.com/blog/tell-your-agent-what-you-want/) explains the idea behind them.
 
 ## License
 
