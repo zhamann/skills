@@ -1,0 +1,8 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "redirects": {
+    "natural-voice-editing": "write",
+    "principle-oriented-code-engineering": "code",
+    "principle-oriented-prompt-editing": "prompt"
+  }
+}
